@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cristian Alejandro Marcus - Portfolio de Desarrollador Full Stack</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+    <meta name="description"
+        content="Portfolio de Cristian Alejandro Marcus, desarrollador web Full Stack y diseñador UX/UI. Descubre proyectos, habilidades y cómo contactar." />
+    <!-- Enlace canónico para SEO, ajusta la URL si tu dominio final es diferente -->
+    <!-- <link rel="canonical" href="https://la-abu-matie-app.web.app/" /> -->
+    <!-- Enlace al sitemap.xml para motores de búsqueda -->
+    <!-- <link rel="sitemap" type="application/xml" href="/sitemap.xml" /> -->
+
+    <!-- Importamos la librería de Three.js.
+         Esto es esencial para que el componente `Loading.jsx` pueda usarla.
+         La dejamos aquí para que esté disponible globalmente. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!--
+        Aquí puedes añadir otros estilos globales si los necesitas.
+        Si usas Tailwind, Vite se encargará de inyectar los estilos.
+    -->
+    <style>
+        body {
+            /* El overflow-x: hidden es crucial para evitar el scroll horizontal */
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!--
+        Este es el punto de montaje de tu aplicación de React.
+        El componente `Loading.jsx` creará su propio canvas dentro de este div
+        y gestionará toda la animación 3D.
+    -->
+    <div id="root"></div>
+
+    <!-- El script que inicia tu aplicación de React -->
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

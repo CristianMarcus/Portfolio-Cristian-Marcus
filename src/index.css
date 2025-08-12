@@ -1,0 +1,127 @@
+/* Importa la fuente Inter de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Reset CSS Box Model (versión mejorada)
+  Asegura que el padding y los bordes se incluyan en el ancho y alto total de un elemento,
+  evitando que los componentes se desborden de sus contenedores.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --------- Variables CSS para un control de colores más sencillo --------- */
+:root {
+  --color-text-primary: #e2e8f0;
+  /* slato-200 */
+  --color-text-secondary: #94a3b8;
+  /* slate-400 */
+  --color-bg-primary: #0f172a;
+  /* slate-900 */
+  --color-bg-secondary: #1e293b;
+  /* slate-800 */
+  --color-accent-teal: #2dd4bf;
+  /* teal-400 */
+  --color-accent-cyan: #06b6d4;
+  /* cyan-500 */
+  --color-accent-purple: #a855f7;
+  /* purple-500 */
+
+  /* Fuente y estilos básicos */
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 100%;
+  /* base font size */
+}
+
+/*
+  Base body styles
+  Ajustes para un layout más flexible. 'display: flex' y 'flex-direction: column'
+  ayudan a que el contenido se apile verticalmente y se estire para llenar el espacio.
+  'overflow-x: hidden' es la corrección clave para evitar el desbordamiento horizontal.
+*/
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Esto previene el scroll horizontal */
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  Global image and svg styles for responsiveness
+  Asegura que las imágenes y los SVGs nunca se desborden de su contenedor.
+*/
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom scrollbar styling for a modern look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-purple);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-purple);
+}
+
+/*
+  Contenedor principal mejorado para un diseño más adaptable.
+  Utiliza 'clamp()' para un padding que se escala fluidamente con el ancho de la pantalla
+  y asegura que el contenido siempre ocupe el ancho completo disponible hasta el max-width.
+*/
+.main-container {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 5vw, 1.5rem);
+  padding-right: clamp(1rem, 5vw, 1.5rem);
+}
+
+/* Animación de pulso para el botón de WhatsApp */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
